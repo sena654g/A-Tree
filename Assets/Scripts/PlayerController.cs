@@ -22,6 +22,10 @@ public class PlayerController : MonoBehaviour
     public float acceleration = 15f;
     public float deceleration = 10f;
 
+    [Header("接地判定")]
+    public float groundCheckDistance = 0.3f;
+    public LayerMask groundLayer;
+
     [Header("足音")]
     public AudioSource footstepAudioSource;
 
@@ -43,6 +47,10 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (PauseMenu.IsPaused) return; // ← これを一番上に追加
+
+        // --- 接地判定（Raycast方式、坂道でも安定） ---
+        isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, groundCheckDistance + 0.1f, groundLayer);
+
         // --- マウス回転 ---
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
@@ -103,21 +111,6 @@ public class PlayerController : MonoBehaviour
         {
             cam.localPosition = new Vector3(0, 0, -cameraDistance);
         }
-    }
-    void OnCollisionStay(Collision collision)
-    {
-        foreach (ContactPoint contact in collision.contacts)
-        {
-            if (contact.normal.y > 0.5f)
-            {
-                isGrounded = true;
-                return;
-            }
-        }
-    }
-    void OnCollisionExit(Collision collision)
-    {
-        isGrounded = false;
     }
 
     void UpdateFootsteps(float moveMagnitude)
