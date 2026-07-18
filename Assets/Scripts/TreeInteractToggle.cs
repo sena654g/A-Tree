@@ -27,13 +27,37 @@ public class TreeInteractToggle : MonoBehaviour
 
     void Start()
     {
-        particleScript.enabled = effectEnabled;
+        if (player == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+                player = playerObj.transform;
+            }
+            else
+            {
+                Debug.LogWarning("TreeInteractToggle: Playerが見つかりませんでした。");
+            }
+        }
 
+        if (interactPromptCanvasGroup == null)
+        {
+            GameObject canvasObj = GameObject.Find("Canvas");
+            if (canvasObj != null)
+            {
+                interactPromptCanvasGroup = canvasObj.GetComponent<CanvasGroup>();
+                if (interactPromptCanvasGroup == null)
+                {
+                    Debug.LogWarning("TreeInteractToggle: CanvasにCanvasGroupコンポーネントがありません。");
+                }
+            }
+        }
+
+        particleScript.enabled = effectEnabled;
         if (interactPromptCanvasGroup != null)
         {
             interactPromptCanvasGroup.alpha = 0f;
         }
-
         if (mysticalAudioSource != null)
         {
             mysticalAudioSource.loop = true;
