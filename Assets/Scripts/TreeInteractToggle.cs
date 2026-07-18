@@ -22,6 +22,7 @@ public class TreeInteractToggle : MonoBehaviour
     public float interactDistance = 4f;
 
     private bool effectEnabled = false;
+    public bool IsEffectEnabled => effectEnabled;
     private bool playerInRange = false;
     private Coroutine fadeCoroutine;
 
