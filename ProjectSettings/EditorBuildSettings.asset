@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Core.unity
+    guid: db76f942d39c24842b0af8c419945139
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/SnowNight.unity
+    guid: b4a83d01890feff4693a112c8c9ed9fb
+  - enabled: 1
+    path: Assets/Scenes/MenuScene.unity
+    guid: 3cc778abbbb1aef40a0c4296d61f3b61
   - enabled: 0
     path: Assets/Scenes/Result.unity
     guid: 370892e3e2da5ba42b69bf591c55700d
