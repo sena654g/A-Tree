@@ -1578,8 +1578,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TreeProximityParticles
   particleSpawnerPrefab: {fileID: 4436477390562993381, guid: 31bfa424c1a16aa458a6ccc73862e700, type: 3}
   interval: 0.5
-  spawnRadiusInner: 12
-  spawnRadiusOuter: 14
+  spawnRadiusInner: 1
+  spawnRadiusOuter: 33
   spawnerLifeTime: 1.5
   height: 7.77
 --- !u!114 &1018966937
@@ -2201,7 +2201,7 @@ Transform:
   m_GameObject: {fileID: 1291390544}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.60111797, z: 0, w: 0.79916036}
-  m_LocalPosition: {x: -18.58, y: 0.839, z: -4.68}
+  m_LocalPosition: {x: 4.05, y: 0.839, z: -5.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
