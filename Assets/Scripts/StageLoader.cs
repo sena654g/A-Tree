@@ -5,7 +5,7 @@ public class StageLoader : MonoBehaviour
 {
     public void LoadFloatingIsland()
     {
-        StartCoroutine(LoadStageRoutine("SampleScene"));
+        StartCoroutine(LoadStageRoutine("FloatingIsland"));
     }
 
     public void LoadSnowNight()
