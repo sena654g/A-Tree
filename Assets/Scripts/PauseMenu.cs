@@ -1,12 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
 public class PauseMenu : MonoBehaviour
 {
-    public static bool IsPaused = false; // ← これ追加
+    public static bool IsPaused = false;
     public GameObject pauseMenuUI;
     private bool isPaused = false;
-
     void Start()
     {
         if (pauseMenuUI != null)
@@ -14,7 +12,6 @@ public class PauseMenu : MonoBehaviour
             pauseMenuUI.SetActive(false);
         }
     }
-
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -29,36 +26,36 @@ public class PauseMenu : MonoBehaviour
             }
         }
     }
-
     public void Pause()
     {
         pauseMenuUI.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
-        IsPaused = true; // ← これ追加
+        IsPaused = true;
         AudioListener.pause = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
-
     public void Resume()
     {
         pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
-        IsPaused = false; // ← これ追加
+        IsPaused = false;
         AudioListener.pause = false;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
-
-    public void ExitGame()
+    public void ReturnToMenu()
     {
-        Debug.Log("ゲームを終了します");
-        Application.Quit();
+        // ポーズ状態と時間・カーソルの設定を元に戻す
+        Time.timeScale = 1f;
+        IsPaused = false;
+        AudioListener.pause = false;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
 
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
+        // MenuSceneだけの状態に切り替える(Core, SnowNightなど全部まとめて破棄される)
+        SceneManager.LoadScene("MenuScene", LoadSceneMode.Single);
     }
 }
